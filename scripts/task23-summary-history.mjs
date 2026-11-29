@@ -36,6 +36,18 @@ const task26Pins = {
 };
 // Only the approved M7 target paragraph may be removed from a frozen M6 input.
 const targetParagraph='2026-11-23 M7 배포 대상은 `foodie-repository/vibe-dev-handbook`입니다. 소유자는 개발 이력이 없는 스냅샷의 `main` push, GitHub Actions를 통한 Pages 배포와 실제 URL 검증을 승인했습니다. 이 기록은 실행 전 승인 범위이며 배포 성공을 뜻하지 않습니다. 태그와 GitHub Release는 포함하지 않습니다.';
+// The owner-approved home link to the WikiDocs edition adds one paragraph and its updated character count.
+const wikidocsLinkEdits = {
+  'src/content/docs/index.md': ['a988df4ca7c8fa7c43e1d1b7471bd67b001ff61dff1fe442eabb9dc0891be3f3','23d3dc2c502e69310987d969d0739efb625bac886377d992cf6a570e371c4639','\n같은 내용을 위키독스의 [바이브 코딩 개발 핸드북](https://wikidocs.net/book/22310)에서도 읽을 수 있습니다.\n',''],
+  'CONTENT_MAP.md': ['416efed18f66da73b72261546cbfdc51ac30f1fc13c74958d226018823e76042','44684f9de924784e26b4530d94c910256e4a55e4a0f90319796934ec652d43b8','`ready` | 2,135 | `/` |','`ready` | 2,058 | `/` |'],
+};
+export function beforeWikidocsLink(path,bytes) {
+  if (!Object.hasOwn(wikidocsLinkEdits,path) || hash(bytes)!==wikidocsLinkEdits[path][0]) return bytes;
+  const [, before, added, original]=wikidocsLinkEdits[path];
+  const prior=Buffer.from(bytes.toString('utf8').replace(added,original));
+  if (hash(prior)!==before) throw Error('WikiDocs link predecessor mismatch: '+path);
+  return prior;
+}
 // The owner-approved title rename may change only the public book title in these files.
 const renamedTitle='바이브 코딩 개발 핸드북';
 const previousTitle='바이브 개발 핸드북';
@@ -55,6 +67,7 @@ const titleRenamePins = {
 };
 export const titleRenamePaths = Object.keys(titleRenamePins);
 export function beforeTitleRename(path,bytes) {
+  bytes=beforeWikidocsLink(path,bytes);
   if (!Object.hasOwn(titleRenamePins,path) || hash(bytes)!==titleRenamePins[path][0]) return bytes;
   const prior=Buffer.from(bytes.toString('utf8').replaceAll(renamedTitle,previousTitle));
   if (hash(prior)!==titleRenamePins[path][1]) throw Error('Title rename predecessor mismatch: '+path);

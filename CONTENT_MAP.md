@@ -150,7 +150,7 @@ src/content/docs/
 
 | 문서 | 상태 | 본문 문자 수 | 공개 경로 |
 |---|---:|---:|---|
-| [바이브 코딩 개발 핸드북](src/content/docs/index.md) | `ready` | 2,058 | `/` |
+| [바이브 코딩 개발 핸드북](src/content/docs/index.md) | `ready` | 2,135 | `/` |
 
 ### 참고편
 
