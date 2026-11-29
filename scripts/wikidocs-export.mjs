@@ -190,7 +190,7 @@ export function publish({ renderer, workDir }) {
     const args = ['pages', 'create', '--book-id', String(bookId), '--subject', page.wikidocsTitle, '--content', '준비 중입니다.'];
     if (page.parentPath) args.push('--parent-id', String(pageMap[page.parentPath].id));
     const { output, result } = wikidocs(args);
-    const id = result.id ?? result.page_id ?? result.page?.id;
+    const id = result.id ?? result.page_id ?? result.page?.id ?? Number(output.match(/"(?:page_)?id"\s*:\s*(\d+)/)?.[1]);
     if (!Number.isInteger(id)) throw new Error(`페이지 ID를 응답에서 찾지 못했습니다: ${output}`);
     pageMap[page.path] = { id };
     savePageMap(pageMap);
