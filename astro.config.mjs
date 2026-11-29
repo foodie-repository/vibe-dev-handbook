@@ -13,7 +13,7 @@ export default defineConfig({
   markdown: { rehypePlugins: [[responsiveDiagrams, { base }]] },
   integrations: [
     starlight({
-      title: '바이브 개발 핸드북',
+      title: '바이브 코딩 개발 핸드북',
       description: '비개발자가 AI와 함께 소프트웨어를 설계·검증·배포하기 위해 알아야 할 개발 지식',
       favicon: '/favicon.svg',
       locales: {

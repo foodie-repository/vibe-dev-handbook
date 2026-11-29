@@ -1,9 +1,9 @@
 ---
-title: "바이브 개발 핸드북"
+title: "바이브 코딩 개발 핸드북"
 description: "비개발자가 AI와 함께 소프트웨어를 설계하고 검증하고 배포하는 데 필요한 개발 기본기를 익힙니다."
 head:
   - tag: title
-    content: "바이브 개발 핸드북"
+    content: "바이브 코딩 개발 핸드북"
 contentStatus: ready
 reviewEvidence:
   - "conformance: docs/project/public-beta-content-audit.md"

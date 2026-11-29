@@ -6,7 +6,7 @@ import { collectMarkdownHeadingAnchors } from '../scripts/reference-validation.m
 import { parseInventory, parseLedger } from '../scripts/validate-public-beta-plan.mjs';
 import { parseFrontmatter, validateContentMapInventory } from '../scripts/content-validation.mjs';
 import { preReadyBytes, reviewedDocs } from '../scripts/r26-closeout.mjs';
-import { beforeTask23Summary, beforeTask26Summary, beforeTask27Target, matchesCurrentTask23Summary } from '../scripts/task23-summary-history.mjs';
+import { beforeTask23Summary, beforeTask26Summary, beforeTask27Target, matchesCurrentTask23Summary, beforeTitleRename, titleRenamePaths } from '../scripts/task23-summary-history.mjs';
 
 const root = new URL('../', import.meta.url);
 const sha = data => createHash('sha256').update(data).digest('hex');
@@ -151,5 +151,16 @@ test('Task 27: live deployment target is the approved snapshot target, not proof
     assert.deepEqual(beforeTask27Target(path,misplaced),misplaced,path+' misplaced paragraph');
     const unrelated=Buffer.concat([live,Buffer.from(' ')]);
     assert.deepEqual(beforeTask27Target(path,unrelated),unrelated,path+' unrelated drift');
+  }
+});
+
+test('Title rename: only the approved public title change can be projected to the prior bytes', () => {
+  for (const path of titleRenamePaths) {
+    const current = readFileSync(new URL(path, root));
+    const prior = beforeTitleRename(path, current);
+    assert.notDeepEqual(prior, current, path);
+    assert.ok(!prior.toString().includes('바이브 코딩 개발 핸드북'), path);
+    const drifted = Buffer.concat([current, Buffer.from('drift')]);
+    assert.deepEqual(beforeTitleRename(path, drifted), drifted, path + ' drift');
   }
 });

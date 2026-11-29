@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="960" viewBox="0 0 480 960" role="img" aria-labelledby="learning-map-title learning-map-desc">
-<title id="learning-map-title">바이브 개발 핸드북 학습 지도</title>
+<title id="learning-map-title">바이브 코딩 개발 핸드북 학습 지도</title>
 <desc id="learning-map-desc">시스템 사고, 작업 환경, 풀스택, 요구·설계, 품질·협업, 배포·운영, AI 네이티브의 일곱 단계를 위에서 아래로 읽습니다. 번호와 실선 화살표는 권장 학습 순서를 뜻하며, 앞 단계의 기본기가 뒤 단계의 에이전트 판단과 검증을 지탱합니다. 모든 독자의 강제 선행 조건이나 각 단계의 숙련을 증명하는 그림은 아닙니다.</desc>
 <defs>
   <marker id="learning-arrow-light" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="12" refY="6" orient="auto"><path d="M0,0 L0,12 L12,6 z" fill="#344054"/></marker>

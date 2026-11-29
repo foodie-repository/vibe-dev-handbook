@@ -36,7 +36,32 @@ const task26Pins = {
 };
 // Only the approved M7 target paragraph may be removed from a frozen M6 input.
 const targetParagraph='2026-11-23 M7 배포 대상은 `foodie-repository/vibe-dev-handbook`입니다. 소유자는 개발 이력이 없는 스냅샷의 `main` push, GitHub Actions를 통한 Pages 배포와 실제 URL 검증을 승인했습니다. 이 기록은 실행 전 승인 범위이며 배포 성공을 뜻하지 않습니다. 태그와 GitHub Release는 포함하지 않습니다.';
+// The owner-approved title rename may change only the public book title in these files.
+const renamedTitle='바이브 코딩 개발 핸드북';
+const previousTitle='바이브 개발 핸드북';
+const titleRenamePins = {
+  'astro.config.mjs': ['a9ba0ac8fe164e50f50f9ef42c595e7166264c0251fc0a16bd7e715564f61a43','f6b1e6d6285d985bf444c36ed3eaba3e9b6590a8dfbc48af8fafed030d1de52b'],
+  'src/content/docs/index.md': ['23d3dc2c502e69310987d969d0739efb625bac886377d992cf6a570e371c4639','86c42e9e781a4042aba40f258bf4424852f87fe5f38fb723b3f7ab014951313c'],
+  'README.md': ['5ae35b5e6609dcf35a2ec68f37889d989efd840ce6a7b45ce0aaf9611bbad1c3','e0444b347773169b046456bf851081142d1f92767e77520db899c6f6545935c6'],
+  'PROJECT_MANIFEST.json': ['3f77588be6b70221306f4c3a99c1e7fa94e0af6726e618ece20b455e13bc31e9','5c622ba205c06791a607a83392e933d38e83189a2c23afec04026763da029573'],
+  'PROJECT_CONTEXT.md': ['9d829b73865de77d12c437c2f7ac3257c5d8ac0272a7bbce829df280186527c1','4401753d53078e4be1bc54dbc3470422bbb19e040b9bb67721425c054ef3d4f9'],
+  'public/favicon.svg': ['b68108a66b23e4d42321530ff5e74ea57df56b9f7165b98f84d8a6b0fcc6bf96','e70b55ed597e5a91758344864013c4ad8e985ee2ec5e6328f009f19224efe084'],
+  'public/third-party-notices.txt': ['5c7eede3b57f75cedc1315eccb3a1606a05cec374a56cc944ec926110653f110','ccd611bad94a102a98d2119d04f3ff759a735effd357a7cc40aa7cc66197c54a'],
+  'src/assets/diagrams/learning-map.svg': ['360ff870734bf48f0ea09625365758f300966dbf44ef364b9795204602f27aa3','ecc38d522838bb3fdcea921d723f61a7919681133745a5fdecf29250953fa515'],
+  'src/assets/diagrams/source/learning-map.mmd': ['cf20e030077450e9c8d382ba40dfbc6c46bda0236ac170ae1d9ed6d840b94885','d7cf3ddd7b4a1cb671aa4395732d70d6bb2fefac142e682a2f69aa42439670d4'],
+  'LICENSE_POLICY.md': ['0a71bb1d45a0863946b8f096ac14329955a8d56b71dbb95eec7343c8c4a4574c','58ee90af761a09977ebd248b12f6449f5ce130e8cdc425bad3fb47a72ffd87d4'],
+  'CONTENT_MAP.md': ['44684f9de924784e26b4530d94c910256e4a55e4a0f90319796934ec652d43b8','86021723ccbd3d0e35b443ae52f1f637e6465e6f77c0a33e85dd95ca160c036f'],
+  'public/diagrams/learning-map-wide.svg': ['213d01566e90936e3377ff1e5961d944e92b57859b42e8e82bacfd0419de2533','d8701228de7a9e69751388b4b68d188c3ef4d3dad6a0f9c3a84bda648c6782df'],
+};
+export const titleRenamePaths = Object.keys(titleRenamePins);
+export function beforeTitleRename(path,bytes) {
+  if (!Object.hasOwn(titleRenamePins,path) || hash(bytes)!==titleRenamePins[path][0]) return bytes;
+  const prior=Buffer.from(bytes.toString('utf8').replaceAll(renamedTitle,previousTitle));
+  if (hash(prior)!==titleRenamePins[path][1]) throw Error('Title rename predecessor mismatch: '+path);
+  return prior;
+}
 export function beforeTask27Target(path,bytes) {
+  bytes=beforeTitleRename(path,bytes);
   if (!Object.hasOwn(task26Pins,path)) return bytes;
   const text=bytes.toString('utf8');
   const heading=path==='PROJECT_CONTEXT.md' ? '# 프로젝트 컨텍스트' : path==='ROADMAP.md' ? '# 로드맵' : '### Task 27: 별도 승인을 받아 공개 GitHub 저장소·root snapshot·Pages 배포를 만듭니다';
