@@ -1,6 +1,7 @@
 // These three files were also fixed R01–R26 review inputs. Only the exact
 // approved Task 23 summary can be projected to the last manuscript-batch bytes.
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const pins = {
   "PROJECT_CONTEXT.md": {
@@ -36,12 +37,26 @@ const task26Pins = {
 };
 // Only the approved M7 target paragraph may be removed from a frozen M6 input.
 const targetParagraph='2026-11-23 M7 배포 대상은 `foodie-repository/vibe-dev-handbook`입니다. 소유자는 개발 이력이 없는 스냅샷의 `main` push, GitHub Actions를 통한 Pages 배포와 실제 URL 검증을 승인했습니다. 이 기록은 실행 전 승인 범위이며 배포 성공을 뜻하지 않습니다. 태그와 GitHub Release는 포함하지 않습니다.';
+// The owner-approved switch to CC BY-NC 4.0 rewrote these files; the archive keeps their prior bytes for earlier checks.
+const licenseChangeArchive = new URL('../docs/project/license-history/', import.meta.url);
+const licenseChangePins = {
+  'README.md': ['eb16112eb64e15e99a7b522c9dba74c8f3c845085d4b0871e8d76a68547acbf9','5ae35b5e6609dcf35a2ec68f37889d989efd840ce6a7b45ce0aaf9611bbad1c3','README.before-cc-by-nc.txt'],
+  'LICENSE_POLICY.md': ['648c2766c4b2145cb480148f59275742112a61eb0e519e0dd389615db53401a1','0a71bb1d45a0863946b8f096ac14329955a8d56b71dbb95eec7343c8c4a4574c','LICENSE_POLICY.before-cc-by-nc.txt'],
+  'public/third-party-notices.txt': ['e1d299da28c27d2f05101ffe405bd77dbb2f291b4d526ab38be648abcfcfd2c5','5c7eede3b57f75cedc1315eccb3a1606a05cec374a56cc944ec926110653f110','third-party-notices.before-cc-by-nc.txt'],
+};
+export function beforeLicenseChange(path,bytes) {
+  if (!Object.hasOwn(licenseChangePins,path) || hash(bytes)!==licenseChangePins[path][0]) return bytes;
+  const prior=readFileSync(new URL(licenseChangePins[path][2],licenseChangeArchive));
+  if (hash(prior)!==licenseChangePins[path][1]) throw Error('License change predecessor mismatch: '+path);
+  return prior;
+}
 // The owner-approved home link to the WikiDocs edition adds one paragraph and its updated character count.
 const wikidocsLinkEdits = {
   'src/content/docs/index.md': ['a988df4ca7c8fa7c43e1d1b7471bd67b001ff61dff1fe442eabb9dc0891be3f3','23d3dc2c502e69310987d969d0739efb625bac886377d992cf6a570e371c4639','\n같은 내용을 위키독스의 [바이브 코딩 개발 핸드북](https://wikidocs.net/book/22310)에서도 읽을 수 있습니다.\n',''],
   'CONTENT_MAP.md': ['416efed18f66da73b72261546cbfdc51ac30f1fc13c74958d226018823e76042','44684f9de924784e26b4530d94c910256e4a55e4a0f90319796934ec652d43b8','`ready` | 2,135 | `/` |','`ready` | 2,058 | `/` |'],
 };
 export function beforeWikidocsLink(path,bytes) {
+  bytes=beforeLicenseChange(path,bytes);
   if (!Object.hasOwn(wikidocsLinkEdits,path) || hash(bytes)!==wikidocsLinkEdits[path][0]) return bytes;
   const [, before, added, original]=wikidocsLinkEdits[path];
   const prior=Buffer.from(bytes.toString('utf8').replace(added,original));
