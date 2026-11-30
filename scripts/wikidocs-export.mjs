@@ -163,9 +163,24 @@ export function checkBook() {
   return [book.home, ...book.pages].flatMap(doc => convertDoc(doc, book, imagesOf, pageUrlOf).errors);
 }
 
+const sleep = milliseconds => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, milliseconds);
+const requestInterval = 1500;
+const rateLimitRetries = 5;
+
+// WikiDocs rate-limits bursts of requests (HTTP 429), so requests are spaced out and retried with a doubling wait.
 function wikidocs(args) {
-  const output = execFileSync('wikidocs', ['--json', '--timeout', '120', ...args], { encoding: 'utf8' });
-  return { output, result: JSON.parse(output) };
+  for (let attempt = 0; ; attempt += 1) {
+    sleep(requestInterval);
+    try {
+      const output = execFileSync('wikidocs', ['--json', '--timeout', '120', ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+      return { output, result: JSON.parse(output) };
+    } catch (error) {
+      if (!String(error.stderr).includes('(429)') || attempt === rateLimitRetries) throw error;
+      const wait = 30_000 * 2 ** attempt;
+      console.log(`요청 속도 제한으로 ${wait / 1000}초 기다린 뒤 다시 시도합니다.`);
+      sleep(wait);
+    }
+  }
 }
 
 function renderDiagram(name, workDir, renderer) {

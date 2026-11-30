@@ -1,8 +1,295 @@
 {
   "start-here/learning-paths.md": {
-    "id": 498135
+    "id": 498135,
+    "contentHash": "a97c6d97ebc46aaf4001ad960351ae14a52e78643a4e62aa46208a289d11831d"
   },
   "03-full-stack/http-request-response.md": {
-    "id": 498136
+    "id": 498136,
+    "images": {
+      "full-stack-flow": {
+        "sourceHash": "557d9733646768fd262ee47c7234b08df0bc2d8f78ccf77c7c3f305edb9531f5",
+        "url": "https://static.wikidocs.net/images/page/498136/full-stack-flow_4gJEHSq.png"
+      }
+    },
+    "contentHash": "e31f7c9093457adb689ede82b8ddd8e4ab546cb6b7c87194969d83152937bc8d"
+  },
+  "start-here/index.md": {
+    "id": 504264,
+    "contentHash": "84bad92993b6281d88227ff467b2a37833006dcdd57e24d3b5f00328569d8245"
+  },
+  "start-here/why-this-guide.md": {
+    "id": 504265,
+    "contentHash": "7a45b61d31c1adbcfdaa7a542ad12c99b5d32d0cb2a076c338e15c61151515c0"
+  },
+  "start-here/how-to-use-this-guide.md": {
+    "id": 504266,
+    "contentHash": "d9c370e588f71655b4493c1c0fd53bd7e73ecdfd9b39fe0af5ad35882b8a4134"
+  },
+  "01-mental-models/index.md": {
+    "id": 504267,
+    "contentHash": "5aa133240dc1023c583a840179be340466ce2f67ed9a5b90cac7c734bab4eaba"
+  },
+  "01-mental-models/software-is-a-system.md": {
+    "id": 504268,
+    "images": {
+      "analytics-dashboard-architecture": {
+        "sourceHash": "0627d5671fdd25b07fac3c54e65f7bee9ef24c384dd45e8741bd64469590e143",
+        "url": "https://static.wikidocs.net/images/page/504268/analytics-dashboard-architecture.png"
+      }
+    },
+    "contentHash": "530ad5dc9ebede299ab80b5d54143766a2ce41225ab86e77f7c53ba39cd18456"
+  },
+  "01-mental-models/developer-thinking.md": {
+    "id": 504269,
+    "contentHash": "1328c8fe90ecb557f4d5b28dfa3283a85f1216665b3d1470eccb4948e47270e3"
+  },
+  "01-mental-models/abstraction-and-tradeoffs.md": {
+    "id": 504270,
+    "contentHash": "859ab535665485aa2c2e9d271e2aff2b7bb2f0aa8ccaa4857d69ccb5f822086f"
+  },
+  "02-work-environment/index.md": {
+    "id": 504271,
+    "contentHash": "6d03fa4f8333c74a5910daa591befc936dcc8f91a09f007c5058ce692d159708"
+  },
+  "02-work-environment/files-folders-paths.md": {
+    "id": 504272,
+    "contentHash": "49ea9b3d52db71e79c56853d313c0ebd8d412cfe53a597b5d731e448214328a8"
+  },
+  "02-work-environment/terminal-processes-ports.md": {
+    "id": 504273,
+    "contentHash": "533c8bef926722970734abd3284754194384d160ecc9fedb2ff3e7f9bb41b3e8"
+  },
+  "02-work-environment/dependencies-package-managers-environments.md": {
+    "id": 504274,
+    "contentHash": "03f722444445c68bf97c329cc6b97da52beaa0177358f1cb586f65c536204dcb"
+  },
+  "03-full-stack/index.md": {
+    "id": 504275,
+    "contentHash": "f45c989110b578c11e3f3b63d0b1b1df8be45e5490346333dab1a25fb7e3357a"
+  },
+  "03-full-stack/client-server-full-stack.md": {
+    "id": 504276,
+    "images": {
+      "full-stack-flow": {
+        "sourceHash": "557d9733646768fd262ee47c7234b08df0bc2d8f78ccf77c7c3f305edb9531f5",
+        "url": "https://static.wikidocs.net/images/page/504276/full-stack-flow.png"
+      }
+    },
+    "contentHash": "1ac3e33b41ae3ec58849311adba2d208f952005cfef5347506d433f19164369a"
+  },
+  "03-full-stack/frontend-backend-boundary.md": {
+    "id": 504277,
+    "contentHash": "2d8be035a128b4dc12d38fd94c09673b81892c08285fcb04fbbb552a104f1393"
+  },
+  "04-backend-data/index.md": {
+    "id": 504278,
+    "contentHash": "bb047da0912a51a3e709a88cf0fb284f9505ac98bf0bc9abd20d52772e7860a3"
+  },
+  "04-backend-data/api-database-auth.md": {
+    "id": 504279,
+    "images": {
+      "api-database-auth-flow": {
+        "sourceHash": "101172be6d1eafec459d644223b3a949a7947845096fa8dbe943c5e11070bb91",
+        "url": "https://static.wikidocs.net/images/page/504279/api-database-auth-flow.png"
+      },
+      "api-database-auth-sequence": {
+        "sourceHash": "083dc1fc68112c63ca97288fec87910a284f2061bea466be83838d3f218bdded",
+        "url": "https://static.wikidocs.net/images/page/504279/api-database-auth-sequence.png"
+      }
+    }
+  },
+  "04-backend-data/data-model-schema-migration.md": {
+    "id": 504280
+  },
+  "04-backend-data/state-cache-queue.md": {
+    "id": 504281
+  },
+  "05-frontend/index.md": {
+    "id": 504282
+  },
+  "05-frontend/browser-dom-rendering.md": {
+    "id": 504283,
+    "images": {
+      "full-stack-flow": {
+        "sourceHash": "557d9733646768fd262ee47c7234b08df0bc2d8f78ccf77c7c3f305edb9531f5",
+        "url": "https://static.wikidocs.net/images/page/504283/full-stack-flow.png"
+      }
+    }
+  },
+  "05-frontend/ui-state-and-ux.md": {
+    "id": 504284
+  },
+  "05-frontend/accessibility-responsive-design.md": {
+    "id": 504285
+  },
+  "06-requirements-design/index.md": {
+    "id": 504286
+  },
+  "06-requirements-design/prd-sdd-tdd.md": {
+    "id": 504287,
+    "images": {
+      "prd-sdd-tdd": {
+        "sourceHash": "f5a832df82192f336ac41f64f9ece4a780843457d8ca81336ca198e38826c846",
+        "url": "https://static.wikidocs.net/images/page/504287/prd-sdd-tdd.png"
+      }
+    }
+  },
+  "06-requirements-design/architecture-and-frameworks.md": {
+    "id": 504288,
+    "images": {
+      "architecture-decision-layers": {
+        "sourceHash": "d1661e6c97ed9044473b13953285f48ce030308dd718b250782beacb43b72dc7",
+        "url": "https://static.wikidocs.net/images/page/504288/architecture-decision-layers.png"
+      }
+    }
+  },
+  "06-requirements-design/adr-and-tradeoffs.md": {
+    "id": 504289
+  },
+  "07-workflow-methods/index.md": {
+    "id": 504290
+  },
+  "07-workflow-methods/software-development-lifecycle.md": {
+    "id": 504291,
+    "images": {
+      "software-lifecycle": {
+        "sourceHash": "1be404e914ee705f3839aa13fe87a6816d2ef44acae3c580c6e0008b2d108227",
+        "url": "https://static.wikidocs.net/images/page/504291/software-lifecycle.png"
+      }
+    }
+  },
+  "07-workflow-methods/incremental-delivery.md": {
+    "id": 504292
+  },
+  "07-workflow-methods/code-review-ci-cd.md": {
+    "id": 504293
+  },
+  "08-quality/index.md": {
+    "id": 504294
+  },
+  "08-quality/testing-strategy.md": {
+    "id": 504295
+  },
+  "08-quality/debugging-observability.md": {
+    "id": 504296
+  },
+  "08-quality/performance-security.md": {
+    "id": 504705
+  },
+  "09-git-github/index.md": {
+    "id": 504706
+  },
+  "09-git-github/git-and-github.md": {
+    "id": 504707,
+    "images": {
+      "git-flow": {
+        "sourceHash": "b09f074d2260e131c69e482b4e8bed9c97dfb0235c87787069e643e19bfd07cf",
+        "url": "https://static.wikidocs.net/images/page/504707/git-flow.png"
+      }
+    }
+  },
+  "09-git-github/branch-commit-pull-request.md": {
+    "id": 504708
+  },
+  "09-git-github/undo-merge-conflict-release.md": {
+    "id": 504709
+  },
+  "10-deployment-operations/index.md": {
+    "id": 504710
+  },
+  "10-deployment-operations/environment-variables-config.md": {
+    "id": 504711
+  },
+  "10-deployment-operations/build-deploy-domain-dns.md": {
+    "id": 504712,
+    "images": {
+      "deploy-flow": {
+        "sourceHash": "be3798c0984fed38d4262bdc6b3d86b1b4800d5564e4d47394f25a3f9133d726",
+        "url": "https://static.wikidocs.net/images/page/504712/deploy-flow.png"
+      }
+    }
+  },
+  "10-deployment-operations/logs-monitoring-backup.md": {
+    "id": 504713,
+    "images": {
+      "operations-recovery-loop": {
+        "sourceHash": "09d5e977d0ab6ffc078f23a7e505acdacbfc9a34cde36dd5128554e026366509",
+        "url": "https://static.wikidocs.net/images/page/504713/operations-recovery-loop.png"
+      }
+    }
+  },
+  "11-ai-native/index.md": {
+    "id": 504714
+  },
+  "11-ai-native/working-with-coding-agents.md": {
+    "id": 504715,
+    "images": {
+      "agent-feedback-loop": {
+        "sourceHash": "a0e6b969975c8bb71ea435ee2acce03df834d3c3dd975228c8b164c96dd8ef5f",
+        "url": "https://static.wikidocs.net/images/page/504715/agent-feedback-loop.png"
+      }
+    }
+  },
+  "11-ai-native/context-spec-harness-loop.md": {
+    "id": 504716,
+    "images": {
+      "context-harness-loop": {
+        "sourceHash": "0bdeefc144bc547554b815a7d50eca9e249eb8cb686e41804e55803d81d9a2be",
+        "url": "https://static.wikidocs.net/images/page/504716/context-harness-loop.png"
+      }
+    }
+  },
+  "11-ai-native/permissions-sandbox-worktrees.md": {
+    "id": 504717
+  },
+  "11-ai-native/agent-review-and-verification.md": {
+    "id": 504718
+  },
+  "12-case-studies/index.md": {
+    "id": 504719
+  },
+  "12-case-studies/first-full-stack-project.md": {
+    "id": 504720,
+    "images": {
+      "meeting-webapp-architecture": {
+        "sourceHash": "d82fe6acd7659e4466401d05545cc044d5a7975a3264439bde0842f0a7e23fae",
+        "url": "https://static.wikidocs.net/images/page/504720/meeting-webapp-architecture.png"
+      }
+    }
+  },
+  "12-case-studies/analytics-dashboard-case-study.md": {
+    "id": 504721,
+    "images": {
+      "analytics-dashboard-architecture": {
+        "sourceHash": "0627d5671fdd25b07fac3c54e65f7bee9ef24c384dd45e8741bd64469590e143",
+        "url": "https://static.wikidocs.net/images/page/504721/analytics-dashboard-architecture.png"
+      }
+    }
+  },
+  "reference/index.md": {
+    "id": 504722
+  },
+  "reference/agent-output-glossary.md": {
+    "id": 504723
+  },
+  "reference/development-glossary.md": {
+    "id": 504724
+  },
+  "reference/methodology-map.md": {
+    "id": 504725
+  },
+  "reference/checklists.md": {
+    "id": 504726
+  },
+  "reference/current-tool-mapping.md": {
+    "id": 504727
+  },
+  "index.md": {
+    "images": {
+      "learning-map": {
+        "sourceHash": "360ff870734bf48f0ea09625365758f300966dbf44ef364b9795204602f27aa3",
+        "url": "https://static.wikidocs.net/images/page/504264/learning-map.png"
+      }
+    }
   }
 }
