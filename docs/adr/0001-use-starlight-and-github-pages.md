@@ -1,6 +1,6 @@
 # ADR-0001: Starlight와 GitHub Pages를 초기 배포 기반으로 사용
 
-- 상태: 승인
+- 상태: 승인. GitHub Pages 배포 대상은 2026-12-01 [ADR-0002](0002-github-pages-wikidocs-gateway.md)로 일부 대체됨
 - 결정일: 2026-08-04
 
 ## 맥락

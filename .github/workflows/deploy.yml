@@ -48,10 +48,13 @@ jobs:
       - name: Validate public release snapshot
         run: npm run validate:release
 
+      - name: Build WikiDocs gateway
+        run: node scripts/build-wikidocs-gateway.mjs dist-pages
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: ./dist
+          path: ./dist-pages
 
   deploy:
     permissions:

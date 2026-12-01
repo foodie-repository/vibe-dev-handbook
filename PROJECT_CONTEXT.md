@@ -1,5 +1,7 @@
 # 프로젝트 컨텍스트
 
+2026-12-01: 본문을 위키독스 책 [바이브 코딩 개발 핸드북](https://wikidocs.net/book/22310)으로 공개했고, GitHub Pages는 소개·목차 홈과 장별 위키독스 이동 페이지만 배포합니다([ADR-0002](docs/adr/0002-github-pages-wikidocs-gateway.md)). 같은 날 직접 작성한 콘텐츠의 라이선스를 CC BY-NC 4.0으로 바꿨습니다. 위키독스 반영 절차는 [위키독스판 갱신 절차](docs/project/wikidocs-publishing.md)를 따릅니다.
+
 2026-11-23 M7 배포 대상은 `foodie-repository/vibe-dev-handbook`입니다. 소유자는 개발 이력이 없는 스냅샷의 `main` push, GitHub Actions를 통한 Pages 배포와 실제 URL 검증을 승인했습니다. 이 기록은 실행 전 승인 범위이며 배포 성공을 뜻하지 않습니다. 태그와 GitHub Release는 포함하지 않습니다.
 
 2026-11-23 Task 26: [로컬 릴리스 후보 검증](docs/project/reviews/public-beta-1/release-candidate.md)은 커밋 전 후보에서 통과했습니다. M6-03 완료와 95/100점은 최종 커밋의 clean HEAD에서 공개 안전·계획·전체 검사가 모두 통과한 경우에만 확정됩니다. 확정 여부와 SHA는 로컬 인계 기록에서 확인합니다. 실패하거나 기록이 없으면 M6는 종료하지 않으며 M7 외부 작업은 별도 승인 전까지 대기합니다.

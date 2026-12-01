@@ -37,6 +37,20 @@ const task26Pins = {
 };
 // Only the approved M7 target paragraph may be removed from a frozen M6 input.
 const targetParagraph='2026-11-23 M7 배포 대상은 `foodie-repository/vibe-dev-handbook`입니다. 소유자는 개발 이력이 없는 스냅샷의 `main` push, GitHub Actions를 통한 Pages 배포와 실제 URL 검증을 승인했습니다. 이 기록은 실행 전 승인 범위이며 배포 성공을 뜻하지 않습니다. 태그와 GitHub Release는 포함하지 않습니다.';
+// The owner-approved switch of GitHub Pages to a WikiDocs gateway added a paragraph to these files; the archive keeps their prior bytes.
+const gatewayArchive = new URL('../docs/project/gateway-history/', import.meta.url);
+const gatewayPins = {
+  'README.md': ['9edec4be73a543f37aefd372736bcc9357f7ab8adb2978c0d4bc63b0a3f841bc','eb16112eb64e15e99a7b522c9dba74c8f3c845085d4b0871e8d76a68547acbf9','README.before-wikidocs-gateway.txt'],
+  'PROJECT_CONTEXT.md': ['0d968ecca931b1dc7b15b06be607853b8a146d1c6d501a9d49c0477ab760b78f','9d829b73865de77d12c437c2f7ac3257c5d8ac0272a7bbce829df280186527c1','PROJECT_CONTEXT.before-wikidocs-gateway.txt'],
+  '.github/workflows/deploy.yml': ['9a23ba1e02596a5740b9909bd12d67ac99890b452bf6be3844c8a6840b5c8de4','d3fb4d208b0796e7f76c228930245265b72747b0e8f77b9bb8904c886b623335','deploy.yml.before-wikidocs-gateway.txt'],
+  'docs/adr/0001-use-starlight-and-github-pages.md': ['8f87d703ac711d81e0744929f035248b2e93b942fbb3db11657d1996a336fae7','54ea2939da4df684dedd228ca27203d2778fd992368e05b205a0110ba53fd3e9','adr-0001.before-wikidocs-gateway.txt'],
+};
+export function beforeGatewaySwitch(path,bytes) {
+  if (!Object.hasOwn(gatewayPins,path) || hash(bytes)!==gatewayPins[path][0]) return bytes;
+  const prior=readFileSync(new URL(gatewayPins[path][2],gatewayArchive));
+  if (hash(prior)!==gatewayPins[path][1]) throw Error('Gateway switch predecessor mismatch: '+path);
+  return prior;
+}
 // The owner-approved switch to CC BY-NC 4.0 rewrote these files; the archive keeps their prior bytes for earlier checks.
 const licenseChangeArchive = new URL('../docs/project/license-history/', import.meta.url);
 const licenseChangePins = {
@@ -45,6 +59,7 @@ const licenseChangePins = {
   'public/third-party-notices.txt': ['e1d299da28c27d2f05101ffe405bd77dbb2f291b4d526ab38be648abcfcfd2c5','5c7eede3b57f75cedc1315eccb3a1606a05cec374a56cc944ec926110653f110','third-party-notices.before-cc-by-nc.txt'],
 };
 export function beforeLicenseChange(path,bytes) {
+  bytes=beforeGatewaySwitch(path,bytes);
   if (!Object.hasOwn(licenseChangePins,path) || hash(bytes)!==licenseChangePins[path][0]) return bytes;
   const prior=readFileSync(new URL(licenseChangePins[path][2],licenseChangeArchive));
   if (hash(prior)!==licenseChangePins[path][1]) throw Error('License change predecessor mismatch: '+path);

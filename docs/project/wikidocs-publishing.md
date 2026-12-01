@@ -10,6 +10,7 @@
 4. `node scripts/wikidocs-export.mjs publish --renderer <HTML을 PNG로 저장하는 명령> --work <작업 폴더>`를 실행합니다. 새 문서의 페이지를 만들고, 바뀐 도표만 PNG로 저장해 올리고, 제목·위치·본문이 바뀐 페이지만 갱신합니다. 진행 결과는 페이지마다 [scripts/wikidocs-page-map.json](../../scripts/wikidocs-page-map.json)에 기록되므로 중간에 멈춰도 다시 실행하면 이어서 진행합니다.
 5. 홈 문서(`src/content/docs/index.md`)가 바뀌었다면 작업 폴더의 `book-summary.md`를 위키독스 책 수정 화면의 「책 요약」에 붙여 넣습니다. 책 소개문을 바꾸는 CLI 도구는 없습니다.
 6. 갱신된 페이지를 데스크톱과 휴대폰 너비에서 확인하고, 바뀐 페이지 ID 기록 파일을 커밋합니다.
+7. 기록 파일을 푸시하면 배포 워크플로가 [scripts/build-wikidocs-gateway.mjs](../../scripts/build-wikidocs-gateway.mjs)로 GitHub Pages 안내 사이트를 다시 만듭니다. 새 장이 있으면 안내 홈의 목차와 이동 페이지에도 반영됩니다. 위키독스 페이지 ID가 없는 장이 있으면 안내 사이트 생성이 실패하므로, 새 장은 위키독스에 먼저 올린 뒤 푸시합니다.
 
 ## 알려진 제약
 
